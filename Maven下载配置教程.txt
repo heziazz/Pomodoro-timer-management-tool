@@ -1,0 +1,370 @@
+========================================
+Maven下载配置教程
+========================================
+
+本文档将指导你如何下载、安装和配置Apache Maven。
+
+
+一、什么是Maven？
+========================================
+
+Maven是一个Java项目管理和构建工具，它可以帮助你：
+- 管理项目依赖（自动下载所需的库）
+- 编译Java代码
+- 打包成jar或war文件
+- 运行测试
+- 部署项目
+
+本项目使用Maven来管理依赖和构建。
+
+
+二、下载Maven
+========================================
+
+【步骤1: 访问Maven官网】
+
+打开浏览器，访问以下网址：
+
+    https://maven.apache.org/download.cgi
+
+【步骤2: 下载Maven】
+
+在页面中找到 "Files" 部分，点击以下链接下载：
+
+    apache-maven-3.9.6-bin.zip
+
+文件大小约 9MB，下载速度很快。
+
+【步骤3: 保存文件】
+
+将下载的文件保存到你容易找到的位置，比如：
+- 桌面
+- 下载文件夹
+- C:\ 目录
+
+
+三、安装Maven
+========================================
+
+【步骤1: 解压Maven】
+
+1. 找到下载的 apache-maven-3.9.6-bin.zip 文件
+2. 右键点击文件，选择 "解压到当前文件夹" 或 "Extract Here"
+3. 解压后会得到一个文件夹: apache-maven-3.9.6
+
+【步骤2: 移动Maven到合适位置】
+
+建议将Maven移动到一个固定的位置，比如：
+
+    C:\apache-maven-3.9.6
+
+操作步骤：
+1. 剪切 apache-maven-3.9.6 文件夹
+2. 打开 C:\ 目录
+3. 粘贴到 C:\ 目录下
+
+完成后，Maven的完整路径是：
+
+    C:\apache-maven-3.9.6
+
+【步骤3: 验证Maven文件结构】
+
+打开 C:\apache-maven-3.9.6 目录，你应该看到以下文件和文件夹：
+
+    C:\apache-maven-3.9.6\
+    ├── bin\                    # 可执行文件
+    ├── boot\                   # 启动文件
+    ├── conf\                   # 配置文件
+    ├── lib\                    # 库文件
+    ├── LICENSE
+    ├── NOTICE
+    └── README.txt
+
+如果看到这些文件，说明Maven解压成功！
+
+
+四、配置环境变量
+========================================
+
+【步骤1: 打开系统属性】
+
+方法一（推荐）：
+1. 按 Win+R 打开运行对话框
+2. 输入: sysdm.cpl
+3. 点击 "确定"
+
+方法二：
+1. 右键点击 "此电脑" 或 "我的电脑"
+2. 选择 "属性"
+3. 点击 "高级系统设置"
+
+【步骤2: 打开环境变量设置】
+
+1. 在 "系统属性" 窗口中，点击 "高级" 选项卡
+2. 点击底部的 "环境变量" 按钮
+
+【步骤3: 创建MAVEN_HOME变量】
+
+1. 在 "系统变量" 区域，点击 "新建" 按钮
+2. 填写以下信息：
+   - 变量名: MAVEN_HOME
+   - 变量值: C:\apache-maven-3.9.6
+3. 点击 "确定"
+
+【步骤4: 编辑Path变量】
+
+1. 在 "系统变量" 区域，找到 "Path" 变量
+2. 选中它，点击 "编辑" 按钮
+3. 在弹出的窗口中，点击 "新建" 按钮
+4. 输入: %MAVEN_HOME%\bin
+5. 点击 "确定"
+
+【步骤5: 保存所有更改】
+
+1. 点击 "环境变量" 窗口的 "确定"
+2. 点击 "系统属性" 窗口的 "确定"
+
+【步骤6: 验证配置】
+
+重要：必须重新打开命令提示符！
+
+1. 关闭所有已打开的命令提示符窗口
+2. 按 Win+R，输入 cmd，回车
+3. 输入以下命令：
+
+    mvn -version
+
+如果配置正确，你应该看到类似以下输出：
+
+    Apache Maven 3.9.6 (xxxxxxxxxxxxxxx)
+    Maven home: C:\apache-maven-3.9.6
+    Java version: 17.0.x, vendor: Eclipse Adoptium, runtime: C:\Program Files\Eclipse Adoptium\jdk-17.0.x-hotspot
+    Default locale: zh_CN, platform encoding: GBK
+    OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+
+如果看到这些信息，说明Maven配置成功！
+
+
+五、配置Maven镜像（可选但推荐）
+========================================
+
+默认情况下，Maven从国外的中央仓库下载依赖，速度可能很慢。
+配置国内镜像可以大大加快下载速度。
+
+【步骤1: 找到Maven配置文件】
+
+Maven的配置文件位于：
+
+    C:\apache-maven-3.9.6\conf\settings.xml
+
+【步骤2: 编辑配置文件】
+
+1. 用记事本或任何文本编辑器打开 settings.xml
+2. 找到 <mirrors> 部分（大约在第150行左右）
+3. 在 <mirrors> 和 </mirrors> 之间添加以下配置：
+
+    <mirror>
+        <id>aliyunmaven</id>
+        <mirrorOf>*</mirrorOf>
+        <name>阿里云公共仓库</name>
+        <url>https://maven.aliyun.com/repository/public</url>
+    </mirror>
+
+【步骤3: 保存文件】
+
+保存 settings.xml 文件。
+
+【步骤4: 验证镜像配置】
+
+重新打开命令提示符，输入：
+
+    mvn help:effective-settings
+
+在输出中查找 "mirror" 部分，如果看到阿里云的配置，说明镜像配置成功。
+
+
+六、配置本地仓库（可选）
+========================================
+
+Maven默认将下载的依赖存储在用户目录下的 .m2 文件夹中。
+你可以修改这个位置，比如放到 D 盘。
+
+【步骤1: 创建本地仓库目录】
+
+创建一个目录，比如：
+
+    D:\MavenRepository
+
+【步骤2: 修改配置文件】
+
+编辑 C:\apache-maven-3.9.6\conf\settings.xml，找到 <localRepository> 部分，修改为：
+
+    <localRepository>D:\MavenRepository</localRepository>
+
+【步骤3: 保存文件】
+
+保存 settings.xml 文件。
+
+
+七、测试Maven配置
+========================================
+
+【步骤1: 创建测试项目】
+
+1. 打开命令提示符
+2. 创建一个临时目录：
+
+    mkdir C:\maven-test
+    cd C:\maven-test
+
+3. 创建一个简单的pom.xml文件：
+
+    echo ^<project xmlns="http://maven.apache.org/POM/4.0.0"^>^<modelVersion^>4.0.0^</modelVersion^>^<groupId^>com.test^</groupId^>^<artifactId^>test^</artifactId^>^<version^>1.0^</version^>^</project^> > pom.xml
+
+【步骤2: 运行Maven命令】
+
+输入以下命令：
+
+    mvn clean
+
+如果看到 "BUILD SUCCESS"，说明Maven配置正确！
+
+【步骤3: 清理测试目录】
+
+测试完成后，可以删除测试目录：
+
+    cd \
+    rmdir /s /q C:\maven-test
+
+
+八、常见问题
+========================================
+
+【问题1: "mvn不是内部或外部命令"】
+
+原因: 环境变量未正确配置
+
+解决:
+1. 检查 MAVEN_HOME 变量是否正确创建
+2. 检查 Path 变量中是否包含 %MAVEN_HOME%\bin
+3. 重新打开命令提示符（必须重新打开！）
+4. 验证: echo %MAVEN_HOME%
+
+【问题2: "JAVA_HOME not found"】
+
+原因: Java未安装或JAVA_HOME未配置
+
+解决:
+1. 安装JDK 17+: https://adoptium.net/
+2. 创建JAVA_HOME环境变量:
+   - 变量名: JAVA_HOME
+   - 变量值: C:\Program Files\Eclipse Adoptium\jdk-17.0.x-hotspot
+3. 将 %JAVA_HOME%\bin 添加到Path变量
+4. 重新打开命令提示符验证: java -version
+
+【问题3: Maven下载依赖很慢】
+
+原因: 默认从国外服务器下载
+
+解决:
+1. 按照第五章配置阿里云镜像
+2. 或者使用VPN
+
+【问题4: "mvn -version" 显示的Java版本不对】
+
+原因: 系统中有多个Java版本
+
+解决:
+1. 检查JAVA_HOME指向的JDK版本
+2. 确保Path中%JAVA_HOME%\bin在其他Java路径之前
+3. 重新打开命令提示符
+
+【问题5: 权限问题】
+
+原因: 没有管理员权限
+
+解决:
+1. 以管理员身份运行命令提示符
+2. 或者将Maven安装到用户目录下
+
+
+九、Maven常用命令
+========================================
+
+配置完成后，你可以使用以下命令：
+
+【清理项目】
+    mvn clean
+
+【编译项目】
+    mvn compile
+
+【打包项目】
+    mvn package
+
+【跳过测试打包】
+    mvn package -DskipTests
+
+【安装到本地仓库】
+    mvn install
+
+【运行程序】
+    mvn exec:java -Dexec.mainClass="com.pomodoro.App"
+
+【查看依赖树】
+    mvn dependency:tree
+
+【生成项目文档】
+    mvn site
+
+
+十、Maven项目结构
+========================================
+
+标准的Maven项目结构：
+
+    项目根目录/
+    ├── pom.xml                    # 项目配置文件
+    ├── src/
+    │   ├── main/
+    │   │   ├── java/             # Java源代码
+    │   │   ├── resources/        # 资源文件
+    │   │   └── webapp/           # Web应用文件（如果有）
+    │   └── test/
+    │       ├── java/             # 测试代码
+    │       └── resources/        # 测试资源
+    └── target/                   # 编译输出目录（自动生成）
+
+本项目的结构：
+
+    番茄时钟任务管理工具/
+    ├── pom.xml
+    ├── src/main/java/com/pomodoro/
+    │   ├── App.java
+    │   ├── model/
+    │   ├── service/
+    │   ├── storage/
+    │   ├── ui/
+    │   └── util/
+    ├── src/main/resources/
+    │   ├── icons/
+    │   └── sounds/
+    └── target/
+
+
+十一、总结
+========================================
+
+Maven配置的关键步骤：
+
+1. 下载Maven: https://maven.apache.org/download.cgi
+2. 解压到: C:\apache-maven-3.9.6
+3. 创建环境变量: MAVEN_HOME = C:\apache-maven-3.9.6
+4. 添加到Path: %MAVEN_HOME%\bin
+5. 验证: mvn -version
+
+配置完成后，你就可以使用Maven来构建和管理Java项目了！
+
+========================================
+祝你配置顺利！🍅
+========================================
