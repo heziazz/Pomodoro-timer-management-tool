@@ -25,10 +25,16 @@ public class SoundPlayer {
     }
 
     private static void playFromStream(InputStream stream) throws UnsupportedAudioFileException, IOException, LineUnavailableException {
-        AudioInputStream audioStream = AudioSystem.getAudioInputStream(stream);
-        Clip clip = AudioSystem.getClip();
-        clip.open(audioStream);
-        clip.start();
+        try (AudioInputStream audioStream = AudioSystem.getAudioInputStream(stream)) {
+            Clip clip = AudioSystem.getClip();
+            clip.open(audioStream);
+            clip.start();
+            clip.addLineListener(event -> {
+                if (event.getType() == LineEvent.Type.STOP) {
+                    clip.close();
+                }
+            });
+        }
     }
 
     private static void playBeep() {
@@ -36,7 +42,7 @@ public class SoundPlayer {
     }
 
     public static void playMultipleBeeps(int count) {
-        new Thread(() -> {
+        Thread t = new Thread(() -> {
             for (int i = 0; i < count; i++) {
                 playBeep();
                 try {
@@ -46,6 +52,8 @@ public class SoundPlayer {
                     break;
                 }
             }
-        }).start();
+        });
+        t.setDaemon(true);
+        t.start();
     }
 }
