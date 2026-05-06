@@ -1,0 +1,300 @@
+========================================
+手动创建EXE安装包教程
+========================================
+
+本文档将指导你如何手动将番茄时钟任务管理工具打包成EXE安装包。
+
+
+一、环境准备
+========================================
+
+【确认Java版本】
+
+打开命令提示符（Win+R，输入cmd，回车），输入以下命令：
+
+    java -version
+
+你应该看到类似以下输出：
+
+    openjdk version "17.0.x" 2024-xx-xx
+    OpenJDK Runtime Environment Temurin-17.0.x+x
+    OpenJDK 64-Bit Server VM Temurin-17.0.x+x
+
+如果显示的版本低于17，请先安装JDK 17或更高版本。
+
+【确认Maven版本】
+
+在命令提示符中输入：
+
+    mvn -version
+
+你应该看到类似以下输出：
+
+    Apache Maven 3.9.x
+    Maven home: C:\apache-maven-3.9.x
+    Java version: 17.0.x
+
+如果提示"mvn不是内部或外部命令"，请先安装Maven。
+
+
+二、安装Maven（如果未安装）
+========================================
+
+【步骤1: 下载Maven】
+
+1. 打开浏览器，访问: https://maven.apache.org/download.cgi
+2. 下载 "apache-maven-3.9.6-bin.zip"（或最新版本）
+3. 解压到 C:\apache-maven-3.9.6
+
+【步骤2: 配置环境变量】
+
+1. 右键"此电脑" -> "属性" -> "高级系统设置"
+2. 点击"环境变量"
+3. 在"系统变量"中点击"新建"
+   - 变量名: MAVEN_HOME
+   - 变量值: C:\apache-maven-3.9.6
+4. 找到"Path"变量，点击"编辑"
+5. 点击"新建"，添加: %MAVEN_HOME%\bin
+6. 点击"确定"保存所有更改
+7. 重新打开命令提示符验证: mvn -version
+
+
+三、手动打包步骤
+========================================
+
+【步骤1: 打开命令提示符】
+
+按 Win+R，输入 cmd，回车
+
+【步骤2: 进入项目目录】
+
+输入以下命令（注意路径）：
+
+    cd /d F:\OpenCode\java\番茄时钟任务管理工具
+
+【步骤3: 清理项目】
+
+输入以下命令，删除之前的编译文件：
+
+    mvn clean
+
+等待执行完成，你应该看到 "BUILD SUCCESS"
+
+【步骤4: 编译打包】
+
+输入以下命令，编译并打包项目：
+
+    mvn package -DskipTests
+
+等待执行完成，你应该看到 "BUILD SUCCESS"
+
+执行完成后，你会在 target 目录下看到一个 jar 文件：
+    target\pomodoro-task-manager-1.0.0.jar
+
+【步骤5: 测试jar文件（可选）】
+
+输入以下命令测试jar文件是否正常：
+
+    java -jar target\pomodoro-task-manager-1.0.0.jar
+
+如果程序正常启动，说明打包成功。按 Ctrl+C 退出。
+
+【步骤6: 使用jpackage创建安装包】
+
+输入以下命令：
+
+    jpackage --input target --main-jar pomodoro-task-manager-1.0.0.jar --name "番茄时钟任务管理工具" --app-version 1.0.0 --vendor "番茄时钟" --dest target\dist --type exe --win-menu --win-shortcut
+
+参数说明：
+--input target                    指定jar文件所在目录
+--main-jar pomodoro-task-manager-1.0.0.jar  指定主jar文件
+--name "番茄时钟任务管理工具"     应用名称
+--app-version 1.0.0              应用版本
+--vendor "番茄时钟"              发布者名称
+--dest target\dist               输出目录
+--type exe                        输出类型（exe安装包）
+--win-menu                        添加到Windows开始菜单
+--win-shortcut                    创建桌面快捷方式
+
+【步骤7: 等待打包完成】
+
+jpackage会开始打包，这可能需要几分钟时间。
+
+完成后，你会在 target\dist 目录下看到一个 .exe 文件：
+    target\dist\番茄时钟任务管理工具-1.0.0.exe
+
+这就是你的安装包！
+
+
+四、常见问题
+========================================
+
+【问题1: jpackage命令无法识别】
+
+原因: JAVA_HOME未正确配置，或使用的是JRE而不是JDK
+
+解决:
+1. 确认安装的是JDK，不是JRE
+2. 设置JAVA_HOME环境变量:
+   - 变量名: JAVA_HOME
+   - 变量值: C:\Program Files\Eclipse Adoptium\jdk-17.0.x-hotspot
+3. 将%JAVA_HOME%\bin添加到Path环境变量
+4. 重新打开命令提示符验证: jpackage --version
+
+【问题2: "No JDK found"错误】
+
+原因: jpackage需要JDK，而不仅是JRE
+
+解决:
+1. 下载并安装JDK 17+: https://adoptium.net/
+2. 设置JAVA_HOME指向JDK目录
+3. 重新运行jpackage命令
+
+【问题3: 打包时提示"module not found"】
+
+原因: 模块路径问题
+
+解决:
+在jpackage命令中添加模块路径参数：
+
+    jpackage --module-path target\pomodoro-task-manager-1.0.0.jar --module com.pomodoro/com.pomodoro.App --name "番茄时钟任务管理工具" --app-version 1.0.0 --vendor "番茄时钟" --dest target\dist --type exe --win-menu --win-shortcut
+
+【问题4: 打包后运行时找不到主类】
+
+原因: jar文件中的MANIFEST.MF未正确配置
+
+解决:
+重新打包，确保pom.xml中已配置maven-jar-plugin：
+
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.3.0</version>
+        <configuration>
+            <archive>
+                <manifest>
+                    <mainClass>com.pomodoro.App</mainClass>
+                </manifest>
+            </archive>
+        </configuration>
+    </plugin>
+
+然后重新运行: mvn clean package -DskipTests
+
+【问题5: 打包后运行时提示"找不到JavaFX"】
+
+原因: 项目使用了JavaFX，但未正确打包
+
+解决:
+本项目使用Swing，不使用JavaFX。如果遇到此问题，请检查代码中是否有JavaFX导入。
+
+
+五、完整的打包命令示例
+========================================
+
+【完整流程（复制粘贴即可）】
+
+    cd /d F:\OpenCode\java\番茄时钟任务管理工具
+    mvn clean
+    mvn package -DskipTests
+    jpackage --input target --main-jar pomodoro-task-manager-1.0.0.jar --name "番茄时钟任务管理工具" --app-version 1.0.0 --vendor "番茄时钟" --dest target\dist --type exe --win-menu --win-shortcut
+
+【如果需要创建MSI安装包（而不是EXE）】
+
+    jpackage --input target --main-jar pomodoro-task-manager-1.0.0.jar --name "番茄时钟任务管理工具" --app-version 1.0.0 --vendor "番茄时钟" --dest target\dist --type msi --win-menu --win-shortcut
+
+【如果需要创建免安装版本（便携版）】
+
+    jpackage --input target --main-jar pomodoro-task-manager-1.0.0.jar --name "番茄时钟任务管理工具" --app-version 1.0.0 --vendor "番茄时钟" --dest target\dist --type app-image
+
+这会在 target\dist\番茄时钟任务管理工具 目录创建一个文件夹，里面包含可执行文件和所有依赖。
+
+
+六、验证打包结果
+========================================
+
+【步骤1: 检查输出目录】
+
+    dir target\dist
+
+你应该看到类似输出：
+
+    番茄时钟任务管理工具-1.0.0.exe
+
+【步骤2: 运行安装包】
+
+双击生成的 .exe 文件，按照安装向导完成安装。
+
+【步骤3: 运行程序】
+
+安装完成后，你可以：
+- 双击桌面快捷方式运行
+- 从开始菜单运行
+- 进入安装目录运行
+
+
+七、打包配置优化（可选）
+========================================
+
+【添加应用图标】
+
+1. 准备一个 .ico 格式的图标文件
+2. 将图标文件放入 src\main\resources\icons\app.ico
+3. 在jpackage命令中添加参数: --icon src\main\resources\icons\app.ico
+
+完整命令：
+
+    jpackage --input target --main-jar pomodoro-task-manager-1.0.0.jar --name "番茄时钟任务管理工具" --app-version 1.0.0 --vendor "番茄时钟" --dest target\dist --type exe --win-menu --win-shortcut --icon src\main\resources\icons\app.ico
+
+【添加JVM参数】
+
+如果需要添加JVM参数，使用 --java-options 参数：
+
+    jpackage --input target --main-jar pomodoro-task-manager-1.0.0.jar --name "番茄时钟任务管理工具" --app-version 1.0.0 --vendor "番茄时钟" --dest target\dist --type exe --win-menu --win-shortcut --java-options "-Xmx512m" --java-options "-Xms256m"
+
+【添加文件关联（可选）】
+
+如果需要关联特定文件类型：
+
+    jpackage --input target --main-jar pomodoro-task-manager-1.0.0.jar --name "番茄时钟任务管理工具" --app-version 1.0.0 --vendor "番茄时钟" --dest target\dist --type exe --win-menu --win-shortcut --file-associations associations.properties
+
+
+八、故障排除
+========================================
+
+【查看详细错误信息】
+
+如果打包失败，添加 --verbose 参数查看详细信息：
+
+    jpackage --verbose --input target --main-jar pomodoro-task-manager-1.0.0.jar --name "番茄时钟任务管理工具" --app-version 1.0.0 --vendor "番茄时钟" --dest target\dist --type exe --win-menu --win-shortcut
+
+【清理临时文件】
+
+如果打包过程中断，清理临时文件后重试：
+
+    rmdir /s /q target\dist
+    rmdir /s /q target\jpackage-work
+
+然后重新运行打包命令。
+
+
+九、总结
+========================================
+
+手动打包的关键步骤：
+
+1. mvn clean          - 清理旧文件
+2. mvn package        - 打包成jar
+3. jpackage           - 创建安装包
+
+记住这三个命令，你就可以随时打包了！
+
+如果遇到问题，请检查：
+1. Java版本是否为17+
+2. JAVA_HOME是否正确设置
+3. Maven是否正确安装
+4. 是否使用JDK而不是JRE
+
+========================================
+祝你打包成功！🍅
+========================================
