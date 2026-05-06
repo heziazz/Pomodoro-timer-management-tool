@@ -51,6 +51,22 @@
                     </archive>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.panteleyev</groupId>
+                <artifactId>jpackage-maven-plugin</artifactId>
+                <version>1.6.0</version>
+                <configuration>
+                    <name>番茄时钟任务管理工具</name>
+                    <appVersion>1.0.0</appVersion>
+                    <vendor>番茄时钟</vendor>
+                    <destination>${project.build.directory}/dist</destination>
+                    <module>com.pomodoro/com.pomodoro.App</module>
+                    <jvmArgs>--add-exports java.desktop/sun.awt=ALL-UNNAMED</jvmArgs>
+                    <icon>${project.basedir}/src/main/resources/icons/app.ico</icon>
+                    <winMenu>true</winMenu>
+                    <winShortcut>true</winShortcut>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 </project>
