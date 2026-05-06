@@ -1,0 +1,192 @@
+========================================
+番茄时钟任务管理工具 - 使用说明
+========================================
+
+一、环境要求
+========================================
+
+1. Java JDK 17 或更高版本
+   - 下载地址: https://adoptium.net/
+   - 安装后验证: java -version
+
+2. Apache Maven 3.6 或更高版本
+   - 下载地址: https://maven.apache.org/download.cgi
+   - 安装后验证: mvn -version
+
+
+二、运行程序
+========================================
+
+【方式1: GUI图形界面模式】
+
+步骤1: 打开命令提示符或PowerShell
+步骤2: 进入项目目录
+        cd F:\OpenCode\java\番茄时钟任务管理工具
+步骤3: 运行命令
+        mvn exec:java -Dexec.mainClass="com.pomodoro.App"
+
+【方式2: 命令行模式】
+
+步骤1: 打开命令提示符或PowerShell
+步骤2: 进入项目目录
+        cd F:\OpenCode\java\番茄时钟任务管理工具
+步骤3: 运行命令
+        mvn exec:java -Dexec.mainClass="com.pomodoro.App" -Dexec.args="--cli"
+
+【方式3: 直接运行jar文件】
+
+步骤1: 先打包项目
+        mvn clean package -DskipTests
+步骤2: 运行生成的jar文件
+        java -jar target/pomodoro-task-manager-1.0.0.jar
+
+
+三、打包成exe安装包
+========================================
+
+【Windows系统】
+
+步骤1: 打开命令提示符或PowerShell
+步骤2: 进入项目目录
+        cd F:\OpenCode\java\番茄时钟任务管理工具
+步骤3: 运行打包脚本
+        build.bat
+步骤4: 等待打包完成
+步骤5: 在 target\dist\ 目录找到安装包
+
+【Linux/Mac系统】
+
+步骤1: 打开终端
+步骤2: 进入项目目录
+        cd /path/to/番茄时钟任务管理工具
+步骤3: 给脚本添加执行权限
+        chmod +x build.sh
+步骤4: 运行打包脚本
+        ./build.sh
+步骤5: 等待打包完成
+步骤6: 在 target/dist/ 目录找到安装包
+
+【手动打包（如果不使用脚本）】
+
+步骤1: 清理并打包
+        mvn clean package -DskipTests
+步骤2: 使用jpackage创建安装包
+        mvn jpackage:jpackage
+步骤3: 在 target\dist\ 目录找到安装包
+
+
+四、常见问题
+========================================
+
+【问题1: mvn命令无法识别】
+
+原因: Maven未安装或未配置环境变量
+解决: 
+1. 下载Maven: https://maven.apache.org/download.cgi
+2. 解压到目录，如 C:\apache-maven-3.9.6
+3. 添加环境变量: 
+   - MAVEN_HOME = C:\apache-maven-3.9.6
+   - Path 中添加 %MAVEN_HOME%\bin
+4. 重新打开命令提示符验证: mvn -version
+
+【问题2: java命令无法识别】
+
+原因: Java未安装或未配置环境变量
+解决:
+1. 下载JDK 17+: https://adoptium.net/
+2. 安装JDK
+3. 添加环境变量:
+   - JAVA_HOME = C:\Program Files\Eclipse Adoptium\jdk-17.x.x-hotspot
+   - Path 中添加 %JAVA_HOME%\bin
+4. 重新打开命令提示符验证: java -version
+
+【问题3: 打包时报错"No JDK found"】
+
+原因: jpackage需要JDK，而不仅是JRE
+解决:
+1. 确保安装的是JDK，不是JRE
+2. 设置JAVA_HOME指向JDK目录
+3. 验证: jpackage --version
+
+【问题4: 程序启动后没有声音】
+
+原因: 缺少声音文件
+解决:
+1. 程序会自动使用系统蜂鸣声作为备选
+2. 如需自定义声音，将.wav文件放入 src/main/resources/sounds/notification.wav
+
+【问题5: 数据存储在哪里？】
+
+Windows: C:\Users\你的用户名\.pomodoro\
+Linux/Mac: ~/.pomodoro/
+
+存储文件:
+- tasks.json - 任务列表
+- records.json - 番茄钟记录
+
+
+五、快速测试
+========================================
+
+如果你想快速测试程序是否正常工作：
+
+步骤1: 进入项目目录
+        cd F:\OpenCode\java\番茄时钟任务管理工具
+
+步骤2: 编译项目
+        mvn clean compile
+
+步骤3: 运行程序
+        mvn exec:java -Dexec.mainClass="com.pomodoro.App"
+
+步骤4: 如果看到GUI窗口，说明程序运行成功
+
+
+六、开发环境配置
+========================================
+
+【推荐IDE: IntelliJ IDEA】
+
+1. 下载IntelliJ IDEA: https://www.jetbrains.com/idea/
+2. 打开项目: File -> Open -> 选择项目根目录
+3. 等待Maven依赖下载完成
+4. 运行App.java: 右键 -> Run 'App.main()'
+
+【推荐IDE: Eclipse】
+
+1. 下载Eclipse: https://www.eclipse.org/downloads/
+2. 导入项目: File -> Import -> Maven -> Existing Maven Projects
+3. 选择项目根目录
+4. 运行App.java: 右键 -> Run As -> Java Application
+
+
+七、项目结构速览
+========================================
+
+番茄时钟任务管理工具/
+├── src/main/java/com/pomodoro/
+│   ├── App.java              # 程序入口
+│   ├── model/                # 数据模型
+│   ├── service/              # 业务逻辑
+│   ├── storage/              # 数据存储
+│   ├── ui/                   # 用户界面
+│   └── util/                 # 工具类
+├── pom.xml                   # Maven配置
+├── build.bat                 # Windows打包脚本
+├── build.sh                  # Linux打包脚本
+└── README.md                 # 详细说明文档
+
+
+八、联系与支持
+========================================
+
+如遇到问题，请检查:
+1. Java版本是否为17+
+2. Maven是否正确安装
+3. 网络连接是否正常（Maven需要下载依赖）
+
+详细文档请参考: README.md
+
+========================================
+祝你使用愉快！🍅
+========================================
