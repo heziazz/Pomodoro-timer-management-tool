@@ -2,9 +2,6 @@ package com.pomodoro.service;
 
 import com.pomodoro.util.Constants;
 
-import javax.swing.*;
-import java.time.Duration;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Timer;
@@ -19,10 +16,10 @@ public class TimerService {
         POMODORO, SHORT_BREAK, LONG_BREAK
     }
 
-    private TimerState state;
+    private volatile TimerState state;
     private TimerType currentType;
     private Timer timer;
-    private int remainingSeconds;
+    private volatile int remainingSeconds;
     private int totalSeconds;
     private int completedPomodoros;
     private List<TimerListener> listeners;
@@ -43,6 +40,10 @@ public class TimerService {
 
     public void addListener(TimerListener listener) {
         listeners.add(listener);
+    }
+
+    public void removeListener(TimerListener listener) {
+        listeners.remove(listener);
     }
 
     public void start() {
