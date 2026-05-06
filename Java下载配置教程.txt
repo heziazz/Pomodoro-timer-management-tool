@@ -1,0 +1,328 @@
+========================================
+Java/JDK下载配置教程
+========================================
+
+本文档将指导你如何下载、安装和配置Java JDK。
+
+
+一、什么是JDK？
+========================================
+
+JDK (Java Development Kit) 是Java开发工具包，包含：
+- Java运行时环境 (JRE)
+- Java编译器 (javac)
+- Java打包工具 (jar)
+- 其他开发工具
+
+本项目需要JDK 17或更高版本。
+
+
+二、下载JDK
+========================================
+
+【推荐：Eclipse Temurin (免费)】
+
+1. 打开浏览器，访问以下网址：
+
+    https://adoptium.net/
+
+2. 点击 "Latest LTS Release" 下载按钮
+3. 选择操作系统: Windows
+4. 选择架构: x64
+5. 选择包类型: JDK
+6. 点击下载按钮
+
+下载文件名类似: OpenJDK17U-jdk_x64_windows_hotspot_17.0.x.msi
+
+【备选：Oracle JDK】
+
+1. 打开浏览器，访问以下网址：
+
+    https://www.oracle.com/java/technologies/downloads/
+
+2. 选择 Java 17 或更高版本
+3. 选择 Windows x64 Installer
+4. 下载 .exe 或 .msi 文件
+
+
+三、安装JDK
+========================================
+
+【方法一：使用MSI安装包（推荐）】
+
+1. 双击下载的 .msi 文件
+2. 点击 "Next" 开始安装
+3. 选择安装路径（建议使用默认路径）：
+   - 默认路径: C:\Program Files\Eclipse Adoptium\jdk-17.0.x-hotspot
+   - 或: C:\Program Files\Java\jdk-17
+4. 勾选以下选项：
+   - ✅ Add to PATH
+   - ✅ Set JAVA_HOME variable
+   - ✅ JavaSoft (Oracle) registry keys
+5. 点击 "Install" 开始安装
+6. 等待安装完成
+7. 点击 "Finish"
+
+【方法二：使用ZIP包（免安装）】
+
+1. 下载 .zip 文件
+2. 解压到 C:\Program Files\Java\jdk-17.0.x
+3. 手动配置环境变量（见下一章）
+
+
+四、配置环境变量
+========================================
+
+【步骤1: 打开系统属性】
+
+方法一（推荐）：
+1. 按 Win+R 打开运行对话框
+2. 输入: sysdm.cpl
+3. 点击 "确定"
+
+方法二：
+1. 右键点击 "此电脑" 或 "我的电脑"
+2. 选择 "属性"
+3. 点击 "高级系统设置"
+
+【步骤2: 打开环境变量设置】
+
+1. 在 "系统属性" 窗口中，点击 "高级" 选项卡
+2. 点击底部的 "环境变量" 按钮
+
+【步骤3: 创建JAVA_HOME变量】
+
+1. 在 "系统变量" 区域，点击 "新建" 按钮
+2. 填写以下信息：
+   - 变量名: JAVA_HOME
+   - 变量值: C:\Program Files\Eclipse Adoptium\jdk-17.0.x-hotspot
+   注意：变量值是你的JDK实际安装路径！
+3. 点击 "确定"
+
+【步骤4: 编辑Path变量】
+
+1. 在 "系统变量" 区域，找到 "Path" 变量
+2. 选中它，点击 "编辑" 按钮
+3. 在弹出的窗口中，检查是否已存在以下路径：
+   - %JAVA_HOME%\bin
+4. 如果不存在，点击 "新建" 按钮，输入: %JAVA_HOME%\bin
+5. 点击 "确定"
+
+【步骤5: 保存所有更改】
+
+1. 点击 "环境变量" 窗口的 "确定"
+2. 点击 "系统属性" 窗口的 "确定"
+
+【步骤6: 验证配置】
+
+重要：必须重新打开命令提示符！
+
+1. 关闭所有已打开的命令提示符窗口
+2. 按 Win+R，输入 cmd，回车
+3. 输入以下命令：
+
+    java -version
+
+如果配置正确，你应该看到类似以下输出：
+
+    openjdk version "17.0.x" 2024-xx-xx
+    OpenJDK Runtime Environment Temurin-17.0.x+x (build 17.0.x+x)
+    OpenJDK 64-Bit Server VM Temurin-17.0.x+x (build 17.0.x+x, mixed mode, sharing)
+
+4. 输入以下命令验证JAVA_HOME：
+
+    echo %JAVA_HOME%
+
+应该显示你设置的JDK路径。
+
+
+五、查找JDK实际安装路径
+========================================
+
+如果你不确定JDK安装在哪里，按以下方法查找：
+
+【方法一：使用where命令】
+
+打开命令提示符，输入：
+
+    where java
+
+你会看到类似输出：
+
+    C:\Program Files\Eclipse Adoptium\jdk-17.0.9.9-hotspot\bin\java.exe
+
+JDK路径就是 bin 目录的上一级目录：
+
+    C:\Program Files\Eclipse Adoptium\jdk-17.0.9.9-hotspot
+
+【方法二：搜索文件】
+
+1. 打开文件资源管理器
+2. 进入 C:\Program Files 目录
+3. 搜索 java.exe
+4. 找到后，JDK路径是 bin 目录的上一级目录
+
+【方法三：常见安装路径】
+
+JDK通常安装在以下位置：
+
+    C:\Program Files\Eclipse Adoptium\jdk-17.0.x-hotspot
+    C:\Program Files\Java\jdk-17
+    C:\Program Files\Java\jdk-17.0.x
+    C:\Program Files\Microsoft\jdk-17.0.x.x-hotspot
+
+
+六、常见问题
+========================================
+
+【问题1: "java不是内部或外部命令"】
+
+原因: Java未安装或Path未配置
+
+解决:
+1. 确认JDK已安装
+2. 检查Path变量中是否包含 %JAVA_HOME%\bin
+3. 重新打开命令提示符
+
+【问题2: "JAVA_HOME is not defined"】
+
+原因: JAVA_HOME环境变量未创建
+
+解决:
+1. 按照第四章创建JAVA_HOME变量
+2. 确保变量值是正确的JDK路径
+3. 重新打开命令提示符
+
+【问题3: "JAVA_HOME is set to an invalid directory"】
+
+原因: JAVA_HOME路径不正确
+
+解决:
+1. 检查JAVA_HOME变量值是否正确
+2. 确保路径存在且包含bin目录
+3. 路径中不要有空格或特殊字符
+4. 路径末尾不要有反斜杠 \
+
+错误示例：
+    C:\Program Files\Java\jdk-17\    ← 末尾有反斜杠
+    C:\Program Files\Java\jdk 17     ← 路径有空格
+
+正确示例：
+    C:\Program Files\Java\jdk-17
+    C:\Program Files\Eclipse Adoptium\jdk-17.0.9.9-hotspot
+
+【问题4: 多个Java版本冲突】
+
+原因: 系统中安装了多个Java版本
+
+解决:
+1. 检查Path变量中Java的顺序
+2. 确保%JAVA_HOME%\bin在其他Java路径之前
+3. 或者删除不需要的Java版本
+
+检查Path变量：
+    echo %Path%
+
+【问题5: 权限问题】
+
+原因: 没有管理员权限
+
+解决:
+1. 以管理员身份运行命令提示符
+2. 或者将JDK安装到用户目录下
+
+
+七、验证完整配置
+========================================
+
+完成配置后，按顺序验证以下命令：
+
+【验证Java版本】
+    java -version
+
+应该显示：
+    openjdk version "17.0.x" ...
+
+【验证Java编译器】
+    javac -version
+
+应该显示：
+    javac 17.0.x
+
+【验证JAVA_HOME】
+    echo %JAVA_HOME%
+
+应该显示：
+    C:\Program Files\Eclipse Adoptium\jdk-17.0.x-hotspot
+
+【验证Maven（如果已配置）】
+    mvn -version
+
+应该显示Java版本信息。
+
+
+八、配置Maven（如果未配置）
+========================================
+
+配置好JDK后，还需要配置Maven才能构建项目。
+
+【步骤1: 下载Maven】
+
+访问: https://maven.apache.org/download.cgi
+下载: apache-maven-3.9.6-bin.zip
+
+【步骤2: 解压Maven】
+
+解压到: C:\apache-maven-3.9.6
+
+【步骤3: 配置Maven环境变量】
+
+创建环境变量：
+- 变量名: MAVEN_HOME
+- 变量值: C:\apache-maven-3.9.6
+
+添加到Path：
+- %MAVEN_HOME%\bin
+
+【步骤4: 验证Maven】
+
+    mvn -version
+
+
+九、完整配置检查清单
+========================================
+
+使用以下清单检查配置是否完整：
+
+□ JDK已安装
+  验证: java -version
+
+□ JAVA_HOME已配置
+  验证: echo %JAVA_HOME%
+
+□ Path已配置
+  验证: echo %Path% 中包含 %JAVA_HOME%\bin
+
+□ Maven已安装（如果需要）
+  验证: mvn -version
+
+□ Maven已配置
+  验证: echo %MAVEN_HOME%
+
+
+十、总结
+========================================
+
+JDK配置的关键步骤：
+
+1. 下载JDK 17+: https://adoptium.net/
+2. 安装JDK（记住安装路径）
+3. 创建环境变量: JAVA_HOME = JDK安装路径
+4. 添加到Path: %JAVA_HOME%\bin
+5. 验证: java -version
+
+配置完成后，你就可以运行和构建Java项目了！
+
+========================================
+祝你配置顺利！🍅
+========================================
