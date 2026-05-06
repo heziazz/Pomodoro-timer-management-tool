@@ -62,7 +62,7 @@
                     <destination>${project.build.directory}/dist</destination>
                     <module>com.pomodoro/com.pomodoro.App</module>
                     <jvmArgs>--add-exports java.desktop/sun.awt=ALL-UNNAMED</jvmArgs>
-                    <icon>${project.basedir}/src/main/resources/icons/app.ico</icon>
+                    <icon>${project.basedir}/src/main/resources/icons/app.png</icon>
                     <winMenu>true</winMenu>
                     <winShortcut>true</winShortcut>
                 </configuration>
