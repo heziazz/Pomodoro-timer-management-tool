@@ -23,7 +23,7 @@ public class SystemTrayManager {
         systemTray = SystemTray.getSystemTray();
 
         Image image = Toolkit.getDefaultToolkit().getImage(
-            SystemTrayManager.class.getResource("/icons/tray.png"));
+            SystemTrayManager.class.getResource("/icons/app.png"));
 
         if (image == null) {
             image = createDefaultIcon();
